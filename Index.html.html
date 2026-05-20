@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DM Tuition — Peer Tutoring by Year 12 Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0B1F3A;
+    --navy2:   #112B50;
+    --navy3:   #1A3A6A;
+    --blue:    #2563EB;
+    --lblue:   #60A5FA;
+    --sky:     #BAE6FD;
+    --white:   #FFFFFF;
+    --offwhite:#F0F7FF;
+    --muted:   #94B4D8;
+    --glass:   rgba(255,255,255,0.06);
+    --glassbr: rgba(255,255,255,0.12);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content:'';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(11,31,58,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glassbr);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--lblue); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--blue);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    transition: background 0.25s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--lblue) !important; color: var(--navy) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 10rem 5% 6rem;
+    overflow: hidden;
+  }
+
+  /* Radial glow blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .blob-1 { width: 600px; height: 600px; background: rgba(37,99,235,0.25); top: -100px; right: -100px; animation: drift 8s ease-in-out infinite alternate; }
+  .blob-2 { width: 400px; height: 400px; background: rgba(96,165,250,0.15); bottom: 0; left: 10%; animation: drift 11s ease-in-out infinite alternate-reverse; }
+  .blob-3 { width: 300px; height: 300px; background: rgba(37,99,235,0.1); top: 50%; left: 50%; animation: drift 9s ease-in-out infinite alternate; }
+
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,20px) scale(1.08); } }
+
+  /* Grid lines bg */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    color: var(--lblue);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before { content: '✦'; font-size: 0.65rem; }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title .accent { color: var(--lblue); }
+  .hero-title .outline {
+    -webkit-text-stroke: 2px var(--lblue);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--lblue); color: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.4); }
+
+  .btn-ghost {
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid var(--glassbr);
+    background: var(--glass);
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-ghost:hover { border-color: var(--lblue); color: var(--lblue); transform: translateY(-2px); }
+
+  /* Floating stats */
+  .hero-stats {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat-card {
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 16px;
+    padding: 1.3rem 1.8rem;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    min-width: 150px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--lblue);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    display: block;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lblue);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 540px;
+  }
+
+  /* ── SUBJECTS ── */
+  .subjects {
+    padding: 7rem 5%;
+    background: var(--navy2);
+  }
+
+  .subjects-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .subject-card {
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 16px;
+    padding: 1.6rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .subject-card:hover {
+    background: rgba(37,99,235,0.15);
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(37,99,235,0.2);
+  }
+
+  .subject-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(37,99,235,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .subject-card:hover .subject-icon { background: var(--blue); }
+
+  .subject-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 7rem 5%;
+  }
+
+  .why-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .why-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .why-card {
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+
+  .why-card:hover { border-color: var(--blue); background: rgba(37,99,235,0.1); }
+
+  .why-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .why-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .why-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 7rem 5%;
+    background: var(--navy2);
+    overflow: hidden;
+  }
+
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testi-card {
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .testi-card:hover { border-color: rgba(96,165,250,0.4); transform: translateY(-4px); }
+
+  .testi-stars {
+    color: var(--lblue);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .testi-text {
+    color: var(--offwhite);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .testi-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+  }
+
+  .testi-detail {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 7rem 5%;
+  }
+
+  .how-inner {
+    max-width: 900px;
+    margin: 4rem auto 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 56px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blue), transparent);
+  }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(37,99,235,0.4);
+  }
+
+  .step-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-content p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 7rem 5%;
+    background: var(--navy2);
+  }
+
+  .pricing-header { text-align: center; margin-bottom: 4rem; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .pricing-card.featured {
+    background: var(--blue);
+    border-color: var(--blue);
+    box-shadow: 0 20px 60px rgba(37,99,235,0.35);
+    transform: scale(1.04);
+  }
+
+  .pricing-card:not(.featured):hover { border-color: var(--blue); transform: translateY(-4px); }
+
+  .pricing-badge {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .pricing-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--lblue);
+    margin-bottom: 0.3rem;
+  }
+
+  .pricing-card.featured .pricing-price { color: var(--white); }
+
+  .pricing-per {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+  }
+
+  .pricing-card.featured .pricing-per { color: rgba(255,255,255,0.7); }
+
+  .pricing-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .pricing-features li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.85); }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--lblue);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pricing-card.featured .pricing-features li::before { color: var(--sky); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 7rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section .section-title { color: var(--white); margin-bottom: 1.2rem; }
+  .cta-section .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 7rem 5%;
+    background: var(--navy2);
+  }
+
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--glass);
+    border: 1px solid var(--glassbr);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s;
+    appearance: none;
+  }
+
+  .form-group select option { background: var(--navy2); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--blue); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .contact-detail-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(37,99,235,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-text h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-detail-text p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 5%;
+    border-top: 1px solid var(--glassbr);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--lblue); }
+
+  footer p {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.25s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .why-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .pricing-card.featured { transform: none; }
+    .form-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">DM <span>Tuition</span></a>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Session</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Year 12 students • All subjects • Affordable</div>
+    <h1 class="hero-title">
+      Tutoring by<br>
+      students, <span class="accent">for</span><br>
+      <span class="outline">students.</span>
+    </h1>
+    <p class="hero-sub">
+      DM Tuition is run by Year 12 students who've been in your shoes.
+      We get how your school actually teaches it — and we make it click.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a free trial ↗</a>
+      <a href="#subjects" class="btn-ghost">See all subjects</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Subjects</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">A*</span>
+      <span class="stat-label">Avg. result</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">£18</span>
+      <span class="stat-label">Per hour</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBJECTS ── -->
+<section class="subjects" id="subjects">
+  <div class="subjects-header reveal">
+    <p class="section-label">What We Teach</p>
+    <h2 class="section-title">Every subject. <span style="color:var(--lblue)">One team.</span></h2>
+    <p class="section-sub" style="margin:0 auto;">From Maths to Music, we've got tutors who've studied it this year — so the knowledge is fresh and exam-board specific.</p>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card reveal"><div class="subject-icon">📐</div><div class="subject-name">Maths</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">⚛️</div><div class="subject-name">Physics</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🧪</div><div class="subject-name">Chemistry</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🧬</div><div class="subject-name">Biology</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">💻</div><div class="subject-name">Computer Science</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">📊</div><div class="subject-name">Economics</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">📚</div><div class="subject-name">English Lit & Lang</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🏛️</div><div class="subject-name">History</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🌍</div><div class="subject-name">Geography</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🗣️</div><div class="subject-name">French</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🇩🇪</div><div class="subject-name">German</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🇪🇸</div><div class="subject-name">Spanish</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">⚖️</div><div class="subject-name">Law</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🧠</div><div class="subject-name">Psychology</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">💼</div><div class="subject-name">Business Studies</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🎨</div><div class="subject-name">Art & Design</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🎵</div><div class="subject-name">Music</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">📜</div><div class="subject-name">Religious Studies</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">🔢</div><div class="subject-name">Further Maths</div></div>
+    <div class="subject-card reveal"><div class="subject-icon">📈</div><div class="subject-name">Statistics</div></div>
+  </div>
+</section>
+
+<!-- ── WHY ── -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <p class="section-label">Why DM Tuition</p>
+      <h2 class="section-title">We actually <span style="color:var(--lblue)">get it.</span></h2>
+      <p class="section-sub">We just sat the same exams you're heading towards. We know the exact mark schemes, the trick questions, and how to actually explain it — not just read off a textbook.</p>
+    </div>
+    <div class="why-cards">
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <div>
+          <h3>Exam-board specific</h3>
+          <p>We tailor sessions to your exact syllabus — AQA, Edexcel, OCR, WJEC. No generic content that wastes your time.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💬</div>
+        <div>
+          <h3>Peer-to-peer learning</h3>
+          <p>Research shows students learn faster from near-peers. We explain things the way a student understands them, not a professor.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💸</div>
+        <div>
+          <h3>Actually affordable</h3>
+          <p>Professional tutors charge £50–£80/hr. We charge a fraction of that — making quality tutoring accessible to everyone.</p>
+        </div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📱</div>
+        <div>
+          <h3>Easy to book</h3>
+          <p>Just DM us. Sessions online or in person, scheduled around your timetable. No faff, no contracts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-label">Student Reviews</p>
+    <h2 class="section-title">What students <span style="color:var(--lblue)">say.</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I went from a C to an A in Economics in just 6 sessions. My tutor actually knew what the AQA mark scheme wanted — something my teacher never explained clearly."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JM</div>
+        <div>
+          <span class="testi-name">Jamie M.</span>
+          <span class="testi-detail">Year 13 · Economics</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Way better than the adult tutors I tried before. My tutor explained differentiation in a way that just made sense immediately — used the same slang my teacher does!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SP</div>
+        <div>
+          <span class="testi-name">Sophia P.</span>
+          <span class="testi-detail">Year 12 · Further Maths</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Honestly didn't think I'd pass my Chemistry mocks. After four sessions I got a B. The price is so reasonable for this quality. 100% recommend DM Tuition."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RT</div>
+        <div>
+          <span class="testi-name">Ravi T.</span>
+          <span class="testi-detail">Year 13 · Chemistry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how" id="how">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+      <p class="section-label">The Process</p>
+      <h2 class="section-title">How it works</h2>
+    </div>
+  </div>
+  <div class="how-inner">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Get in touch</h3>
+        <p>Fill out our booking form or DM us on Instagram. Tell us your subject, exam board, and what you're struggling with. Takes 2 minutes.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Get matched</h3>
+        <p>We pair you with a tutor who aced that subject recently and knows your specific syllabus. We'll confirm within 24 hours.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Free trial session</h3>
+        <p>Your first session is completely free. See if you click with your tutor — no pressure, no commitment.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Start improving</h3>
+        <p>Book regular sessions at whatever frequency works for you. Track your progress and watch those grades climb.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header reveal">
+    <p class="section-label">Pricing</p>
+    <h2 class="section-title">Simple, <span style="color:var(--lblue)">honest</span> pricing.</h2>
+    <p class="section-sub" style="margin:0.8rem auto 0;">No hidden fees. No contracts. Cancel anytime. First session always free.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <p class="pricing-name">Drop-in</p>
+      <p class="pricing-price">£18</p>
+      <p class="pricing-per">per hour</p>
+      <ul class="pricing-features">
+        <li>1-to-1 sessions</li>
+        <li>Any subject</li>
+        <li>Online or in person</li>
+        <li>Flexible scheduling</li>
+      </ul>
+      <a href="#contact" class="btn-ghost" style="display:block;text-align:center;border-radius:10px;">Book now</a>
+    </div>
+    <div class="pricing-card featured reveal">
+      <span class="pricing-badge">Most Popular</span>
+      <p class="pricing-name">Monthly Pack</p>
+      <p class="pricing-price">£60</p>
+      <p class="pricing-per">for 4 sessions (save £12)</p>
+      <ul class="pricing-features">
+        <li>4 sessions per month</li>
+        <li>Priority scheduling</li>
+        <li>Progress tracking</li>
+        <li>WhatsApp support</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;border-radius:10px;">Get started</a>
+    </div>
+    <div class="pricing-card reveal">
+      <p class="pricing-name">Exam Intensive</p>
+      <p class="pricing-price">£90</p>
+      <p class="pricing-per">for 6 sessions (save £18)</p>
+      <ul class="pricing-features">
+        <li>6 focused sessions</li>
+        <li>Past paper practice</li>
+        <li>Mark scheme walkthrough</li>
+        <li>Exam technique coaching</li>
+      </ul>
+      <a href="#contact" class="btn-ghost" style="display:block;text-align:center;border-radius:10px;">Book now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="reveal" style="position:relative;z-index:2;">
+    <p class="section-label">Ready?</p>
+    <h2 class="section-title">Your first session is <span style="color:var(--lblue)">free.</span></h2>
+    <p class="section-sub" style="margin:0 auto 2.5rem;">No risk, no commitment. Just book a free trial and see the difference peer tutoring makes.</p>
+    <a href="#contact" class="btn-primary" style="font-size:1.1rem;padding:1.1rem 2.5rem;">Book your free trial ↗</a>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Book a <span style="color:var(--lblue)">session</span></h2>
+      <p class="section-sub" style="margin-bottom:2.5rem;">Fill in the form and we'll match you with the right tutor within 24 hours. Or just DM us on Instagram.</p>
+      <div class="contact-info">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📸</div>
+          <div class="contact-detail-text">
+            <h4>Instagram</h4>
+            <p>@dmtuition</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div class="contact-detail-text">
+            <h4>Email</h4>
+            <p>hello@dmtuition.co.uk</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">💬</div>
+          <div class="contact-detail-text">
+            <h4>WhatsApp</h4>
+            <p>+44 7700 000000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First name</label>
+          <input type="text" placeholder="Alex">
+        </div>
+        <div class="form-group">
+          <label>Last name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="alex@email.com">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option value="">Select a subject...</option>
+          <option>Maths</option>
+          <option>Further Maths</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Biology</option>
+          <option>Economics</option>
+          <option>Computer Science</option>
+          <option>English Literature</option>
+          <option>English Language</option>
+          <option>History</option>
+          <option>Geography</option>
+          <option>French</option>
+          <option>Spanish</option>
+          <option>German</option>
+          <option>Psychology</option>
+          <option>Business Studies</option>
+          <option>Law</option>
+          <option>Art & Design</option>
+          <option>Music</option>
+          <option>Religious Studies</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Exam board</label>
+        <select>
+          <option value="">Select exam board...</option>
+          <option>AQA</option>
+          <option>Edexcel</option>
+          <option>OCR</option>
+          <option>WJEC / Eduqas</option>
+          <option>Cambridge (CAIE)</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us what you need help with</label>
+        <textarea placeholder="e.g. struggling with integration, need help with essay technique for Paper 3..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="handleSubmit(this)" style="width:100%;justify-content:center;border-radius:10px;font-size:1rem;">
+        Send & Book Free Trial ↗
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="#" class="footer-logo">DM <span>Tuition</span></a>
+  <p>© 2025 DM Tuition. Tutoring by students, for students.</p>
+  <ul class="footer-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Form submit
+  function handleSubmit(btn) {
+    btn.textContent = '✓ Sent! We\'ll be in touch within 24 hours.';
+    btn.style.background = 'var(--green, #16a34a)';
+    btn.disabled = true;
+  }
+
+  // ── Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60 ? 'rgba(11,31,58,0.97)' : 'rgba(11,31,58,0.85)';
+  });
+</script>
+</body>
+</html>
